@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student record with student ID, name and mapel-borrow-codes",
+      "type": "object",
+      "properties": {
+        "nis": {
+          "type": "string",
+          "description": "Unique National Student ID"
+        },
+        "nama": {
+          "type": "string",
+          "description": "Full name of the student"
+        }
+      },
+      "required": [
+        "nis",
+        "nama"
+      ]
+    },
+    "StockLimit": {
+      "title": "StockLimit",
+      "description": "Book stock definition indicating maximum limit for a mapel and level",
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "description": "Level code (10, 11, or 12)"
+        },
+        "mapel": {
+          "type": "string",
+          "description": "Mapel name"
+        },
+        "stokMaksimal": {
+          "type": "integer",
+          "description": "Maximum allowed stock limit"
+        }
+      },
+      "required": [
+        "level",
+        "mapel",
+        "stokMaksimal"
+      ]
+    }
+  },
+  "firestore": {
+    "/stokLimits/{limitId}": {
+      "schema": "StockLimit",
+      "description": "Stock limits per level and mapel"
+    },
+    "/classes/{classId}/students/{studentId}": {
+      "schema": "Student",
+      "description": "Nested collection of student rows per school class"
+    }
+  }
+}

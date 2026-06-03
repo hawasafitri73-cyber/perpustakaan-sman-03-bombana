@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\s\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStockLimit(data) {
+      return data.level is string && data.level.size() <= 10 &&
+             data.mapel is string && data.mapel.size() <= 100 &&
+             data.stokMaksimal is int && data.stokMaksimal >= 0;
+    }
+
+    // Verify minimum fields are present for Student and validate lengths to prevent wallet DOS
+    function isValidStudent(data) {
+      return data.nis is string && data.nis.size() <= 50 &&
+             data.nama is string && data.nama.size() <= 200;
+    }
+
+    // Match limitId
+    match /stokLimits/{limitId} {
+      allow read: if true;
+      allow create, update: if isValidId(limitId) && isValidStockLimit(incoming());
+      allow delete: if isValidId(limitId);
+    }
+
+    // Match classes and subcollection of students
+    match /classes/{classId} {
+      allow read: if true;
+      allow write: if isValidId(classId);
+
+      match /students/{studentId} {
+        allow read: if true;
+        allow create, update: if isValidId(classId) && isValidId(studentId) && isValidStudent(incoming());
+        allow delete: if isValidId(classId) && isValidId(studentId);
+      }
+    }
+  }
+}

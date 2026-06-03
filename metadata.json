@@ -1,0 +1,6 @@
+{
+  "name": "Peminjaman Buku SMAN 03 Bombana",
+  "description": "Sistem informasi peminjaman buku paket semester di Perpustakaan SMA Negeri 03 Bombana dengan sinkronisasi Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
